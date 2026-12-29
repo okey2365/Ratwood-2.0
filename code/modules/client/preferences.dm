@@ -8,6 +8,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	var/client/parent
 	//doohickeys for savefiles
 	var/path
+	var/tmp/datum/json_savefile/cached_savefile
 	var/default_slot = 1				//Holder so it doesn't default to slot 1, rather the last one used
 	var/max_save_slots = 60
 
@@ -121,6 +122,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	var/chastenable = FALSE
 	var/chastity_hardmode = CHASTITY_HARDMODE_DISABLED
 	var/extreme_erp = FALSE
+	var/excessive_cum_cumflation = FALSE
 	var/edging = FALSE
 	var/oviposition = FALSE
 	var/free_use_default = FALSE
@@ -525,7 +527,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	UI_style = GLOB.available_ui_styles[1]
 	if(istype(C))
 		if(!IsGuestKey(C.key))
-			load_path(C.ckey)
+			try_savefile_type_migration(C.ckey)
 			unlock_content = C.IsByondMember()
 			if(unlock_content)
 				max_save_slots = 100
@@ -1722,8 +1724,7 @@ Slots: [job.spawn_positions] [job.round_contrib_points ? "RCP: +[job.round_contr
 						to_chat(user, "<b>I don't have a Class set to High!</b>")
 					if(length(highest_pref.job_subclasses))
 						for(var/adv in highest_pref.job_subclasses)
-							var/datum/advclass/advpath = adv
-							var/datum/advclass/advref = SSrole_class_handler.get_advclass_by_name(initial(advpath.name))
+							var/datum/advclass/advref = SSrole_class_handler.classes_by_type[adv]
 							choices[advref.name] = advref
 					if(length(choices))
 						var/new_choice = input(user, "Choose an outfit preview:", "Outfit Preview")  as anything in choices|null
@@ -2790,12 +2791,10 @@ Slots: [job.spawn_positions] [job.round_contrib_points ? "RCP: +[job.round_contr
 					COOLDOWN_START(src, slot_choice_cooldown, SAVEFILE_COOLDOWN_TIME)
 					var/list/choices = list()
 					if(path)
-						var/savefile/S = new /savefile(path)
-						if(S)
+						var/datum/json_savefile/savefile = get_savefile()
+						if(!savefile.broken)
 							for(var/i=1, i<=max_save_slots, i++)
-								var/name
-								S.cd = "/character[i]"
-								S["real_name"] >> name
+								var/name = savefile.get_character_name(i)
 								if(!name)
 									name = "Slot[i]"
 								choices[name] = i

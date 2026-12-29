@@ -96,6 +96,7 @@
 #include "create_and_destroy.dm"
 #include "credits_capture.dm"
 #include "customizer_availability.dm"
+#include "encyclopedia_pages.dm"
 #include "focus_only_tests.dm"
 #include "harddels.dm"
 #include "mountable_climb_clicks.dm"
@@ -108,6 +109,7 @@
 #include "point_ambience_speed.dm"
 #include "point_ambience_tile_cache.dm"
 #include "prayer_healing.dm"
+#include "preferences_json.dm"
 #include "reagent_id_typos.dm"
 #include "reagent_recipe_collisions.dm"
 #include "scabbard_sprites.dm"
@@ -122,6 +124,7 @@
 #include "timer_sanity.dm"
 #include "timers.dm"
 #include "unit_test.dm"
+#include "worn_sleeves.dm"
 // END_INCLUDE
 // #ifdef REFERENCE_TRACKING_DEBUG //Don't try and parse this file if ref tracking isn't turned on. IE: don't parse ref tracking please mr linter
 // #include "find_reference_sanity.dm"
